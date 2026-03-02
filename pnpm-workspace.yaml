@@ -1,0 +1,8 @@
+packages:
+  - 'web'
+
+# pnpm v10+ blocks some postinstall build scripts by default.
+# Vite needs esbuild, and the React SWC plugin needs @swc/core.
+onlyBuiltDependencies:
+  - esbuild
+  - '@swc/core'

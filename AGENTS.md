@@ -63,32 +63,6 @@
 49. Normalize data at boundaries; avoid passing raw API responses deep into components.
 50. Favor composition over inheritance; break UI into small testable components.
 
-## IMPORT ORDER AND STRUCTURE
-
-51. Group imports as: Node built-ins, third-party packages, absolute (`@/foo`), relative (`./` or `../`) modules, then styles/assets.
-52. Separate groups with blank lines for readability.
-53. Default to named imports; use namespace imports only for modules that expose numerous constants.
-54. Keep CSS and asset imports at the top of component files before logic runs to ensure bundlers process them consistently.
-55. When importing types only, add the `type` modifier (e.g., `import type { Foo } from '@/types'`).
-56. Sort React hooks alphabetically only if it improves clarity; linting does not enforce order, so be sensible.
-57. Avoid deep relative paths (`../../../`); convert to alias-based paths once modules live under `src/`.
-58. Re-export shared primitives from index files when it simplifies consumer imports.
-59. Do not rely on auto-generated barrel files unless you maintain them; partial exports can hide tree-shaking issues.
-60. Always keep unused imports out of the tree; ESLint will flag them.
-
-## FORMATTING & NAMING
-
-61. Formatting is owned by Prettier; run `npm run format` before large commits.
-62. Tab width is 4 spaces; do not mix tabs and spaces.
-63. Max line width is 100 chars; wrap JSX props or objects accordingly.
-64. Use `camelCase` for variables/functions, `PascalCase` for React components/types, `SCREAMING_SNAKE_CASE` only for constants that never change.
-65. File names follow `PascalCase` for components (e.g., `HelloPanel.tsx`) and `kebab-case` for assets/styles (e.g., `studio-mark.svg`).
-66. Test files mirror source names: `Component.tsx` → `Component.test.tsx`.
-67. CSS class names use `kebab-case`; keep selectors scoped to component-specific wrappers to avoid collisions.
-68. Prefix custom hooks with `use`; lint rules expect this naming.
-69. Prefix booleans with `is`, `has`, or `should` to increase readability.
-70. Avoid abbreviations unless industry-standard (`URL`, `HTML`, `API`).
-
 ## TYPE SYSTEM PRACTICES
 
 71. Enable strict mode (already on) and keep it that way; do not disable `strict` flags globally.
@@ -115,32 +89,6 @@
 89. Keep CSS imports minimal; adopt CSS modules or another system later if needed.
 90. Tests should assert meaningful behavior (text, ARIA roles) using Testing Library best practices.
 
-## CSS & DESIGN BASELINES
-
-91. Global styles live in `src/index.css`; component-specific rules in `src/App.css` or future component stylesheets.
-92. No custom font loading is required right now; rely on system fonts until design requirements change.
-93. Keep color palettes accessible; use high contrast for text/background combos.
-94. Prefer class selectors to element selectors to avoid unexpected cascading.
-95. Use CSS variables only when you have repeated tokens; none are defined yet, so introduce them judiciously.
-96. When adding animations, keep motion subtle and respect `prefers-reduced-motion`.
-97. Ensure layouts remain responsive; use flex/grid with wrap fallbacks.
-98. Avoid inline styles unless dynamically generating values; CSS files provide better caching and tooling support.
-99. Document any complex layout tricks with brief comments directly in the CSS file.
-100. Run `npm run format` after editing CSS to keep indentation consistent.
-
-## ERROR HANDLING & LOGGING
-
-101. Handle async errors close to their source; wrap fetches in try/catch and surface user-friendly copy.
-102. When logging, use `console.error`/`console.warn` sparingly and remove noisy logs before merging.
-103. Consider adding React error boundaries for larger features; none exist yet.
-104. Gracefully degrade when data is missing; avoid rendering empty blocks without fallbacks.
-105. Validate incoming props (via TypeScript) and assert assumptions to avoid runtime crashes.
-106. Prefer returning early on invalid state rather than deeply nested conditionals.
-107. For form submissions, display inline errors instead of alerts.
-108. Avoid throwing strings; use Error objects with descriptive messages.
-109. Include actionable context in error messages (`resource id`, `user action`).
-110. Clean up timers, subscriptions, and effects to prevent memory leaks.
-
 ## TESTING PHILOSOPHY
 
 111. Prioritize behavior over implementation details: test what the user sees.
@@ -153,42 +101,3 @@
 118. Use `screen` queries for readability; avoid destructuring from render unless necessary.
 119. Ensure coverage stays meaningful; add tests when editing core flows.
 120. Extend `setupTests.ts` for shared mocks (e.g., ResizeObserver) if future features require them.
-
-## WORKFLOW TIPS FOR AGENTS
-
-121. Before editing, run `git status` to understand outstanding work; never revert user changes.
-122. When adding dependencies, edit `package.json`, run `npm install`, and note updates in summary.
-123. After code changes, run `npm run lint` and `npm test`; mention results in final response.
-124. Avoid creating commits unless the user instructs you to do so.
-125. Use `apply_patch` for surgical edits; prefer `Write` for large file additions like this guide.
-126. Reference files in explanations using inline code paths (`src/App.tsx`).
-127. Keep responses concise but precise; highlight tests run and remaining follow-ups.
-128. Offer next steps only when they naturally arise from the work.
-129. When blocked, do all possible work first, then ask a single targeted question with a recommended default.
-130. Document any deviations from these rules inside PR descriptions or this file.
-
-## EXTENDING THE GUIDE
-
-131. Update the command section whenever scripts change or new tooling (Storybook, Playwright, etc.) is added.
-132. Reflect lint rule updates, especially if enabling additional `typescript-eslint` configs or project references.
-133. If Cursor or Copilot rules are introduced later, summarize them in a dedicated section near the top.
-134. Add onboarding checklists once the project grows beyond a single app shell.
-135. Consider documenting API endpoints or mock server expectations when they exist.
-136. Capture environment variable requirements as soon as the first secret lands.
-137. Keep the guide roughly ~150 lines; prune obsolete info when adding new content.
-138. Encourage contributors to treat this file as living documentation for automated agents.
-139. Re-run lint/tests after modifying developer tooling to ensure nothing regresses.
-140. Celebrate improvements by noting them in summaries; this motivates future contributors.
-
-## QUICK REFERENCE TABLE (TEXTUAL)
-
-141. `npm run dev` → run Vite dev server.
-142. `npm run build` → type-check and build for production.
-143. `npm run preview` → serve the production build locally.
-144. `npm run lint` → enforce ESLint rules.
-145. `npm run format` → apply Prettier.
-146. `npm test -- <pattern>` → targeted Vitest run.
-147. `npx vitest watch` → interactive TDD loop.
-148. `npx tsc --noEmit -p tsconfig.app.json` → strict type check without building.
-149. `npm install <pkg>` → add dependencies (remember to document).
-150. `npm audit fix` (optional) → investigate vulnerability fixes; run only when instructed.

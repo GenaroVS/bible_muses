@@ -1,3 +1,12 @@
 node_modules/
 dist/
+sources/
 build/
+__pycache__/
+.venv/
+app/.venv/
+
+# Local Bible sources and extracted data (not committed)
+app/eng-web-c_html.zip
+app/eng-web-c_html.zip:Zone.Identifier
+app/data/
